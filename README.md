@@ -15,7 +15,7 @@ Elsewhere is a Stanford CS 147L project about finding something spontaneous to d
 ## Data sources
 
 - OpenStreetMap contributors supply venue data through Overpass and provide the street-map tiles. The prototype caches records for six hours, reuses cached records during an outage, and has five bundled Stanford locations for offline use.
-- Open-Meteo supplies current conditions and the next hour's forecast. Home and Discover rank indoor venues higher in wet weather and outdoor venues higher in suitable weather.
+- [Open-Meteo (CC BY 4.0)](https://open-meteo.com/en/license) supplies current conditions and the next hour's forecast. Home and Discover rank indoor venues higher in wet weather and outdoor venues higher in suitable weather.
 - The fallback venue photos are from Wikimedia Commons, with attribution in the venue details.
 
 The prototype sends approximate coordinates to the map and weather services when you use location. Opening calendar or directions hands the corresponding event or destination to the provider.
