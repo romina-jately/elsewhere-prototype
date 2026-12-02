@@ -10,7 +10,7 @@ Elsewhere is a Stanford CS 147L project about finding something spontaneous to d
 - Open **Discover** for nearby cafés, restaurants, parks, museums, and other activities. You can search and filter by walking time and known price. Stanford is the default. Select **Use my location** to browse your area if browser location is available.
 - Open a venue to see its mapped location, available address and opening hours, and directions. Walking times are estimates. A venue with missing price information stays visible until you set an explicit price cap.
 - Use **Plan a Visit** to schedule an outing. **Home → Calendar & availability** shows your manual availability and planned outings. A confirmed outing can prefill a Google Calendar event or export an iCalendar file.
-- Use **Budget** to set category-specific spending preferences and **Circles** to organize friends. Contacts are selected from supported browsers or added by name. In this build, circles and availability stay on your device and live matching is unavailable.
+- Use **Budget** to set category-specific spending preferences and **Circles** to organize friends. Choose a contact in a supported browser, import a single-contact .vcf file, or add a name. On iPhone, use **Share Contact → Save to Files** from the contact card, then **Import contact file** in Elsewhere. The import saves only the contact name. In this build, circles and availability stay on your device and live matching is unavailable.
 
 ## Data sources
 
