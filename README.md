@@ -19,3 +19,5 @@ Elsewhere is a Stanford CS 147L project about finding something spontaneous to d
 - The fallback venue photos are from Wikimedia Commons, with attribution in the venue details.
 
 The prototype sends approximate coordinates to the map and weather services when you use location. Opening calendar or directions hands the corresponding event or destination to the provider.
+
+Live venues with a linked Commons file or Wikidata image load a photo from Wikimedia Commons. The app keeps the attribution with the venue details. Listings without a usable image still load.
