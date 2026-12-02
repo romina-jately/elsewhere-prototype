@@ -4,7 +4,7 @@ Web prototype for **Elsewhere**, a CS 147 (Autumn 2026) project. Elsewhere helps
 
 **Live prototype:** https://romina-jately.github.io/elsewhere-prototype/
 
-The deployed web build reuses the React Native screens, styles, and state logic from the combined Elsewhere build at `9638866`, which includes the latest heuristic fixes and Calendar screens. GitHub Pages serves the self-contained `index.html` build from the root of `main`, with its styles, scripts, fonts, and place photographs bundled in the page.
+The deployed web build reuses the React Native screens, styles, and state logic from the combined Elsewhere build at `e5268a3`, which includes the latest heuristic fixes and Calendar screens. GitHub Pages serves the self-contained `index.html` build from the root of `main`, with its styles, scripts, and fonts bundled in the page. Place photos load from Wikimedia Commons.
 
 ---
 
@@ -13,7 +13,7 @@ The deployed web build reuses the React Native screens, styles, and state logic 
 Open the link above in any modern browser (Chrome, Safari, Firefox or Edge). There is nothing to install and no account is needed.
 
 - **Login:** the first screen asks for an email and password. Any email in a valid format (for example `test@stanford.edu`) and any password will log you in. "Create an account" skips the login check entirely.
-- **No data is collected.** Nothing you type is sent anywhere or saved. Everything lives in the open browser tab, and refreshing the page starts the prototype over from the login screen.
+- Your prototype session lives in the tab and resets on refresh. Opening a calendar event or directions sends the event or destination details to Google.
 
 ## Device
 
@@ -36,7 +36,7 @@ The bottom tab bar has **Home, Discover, Circles, Budget and Profile**. Everythi
 **Getting in**
 1. Log in with any email and password, or tap **Create an account**.
 2. Pick at least one interest and tap **Continue**.
-3. Optionally tap **Sync Contacts** and **Allow** to see demo contacts. Select friends and tap **Finish → Home**, or tap **Skip for now**.
+3. Enter a friend’s name and tap **Add by name**, or tap **Choose a phone contact** if your browser supports it. You can also select sample friends. Tap **Finish → Home** or **Skip for now**.
 
 **Task 1 (Simple): explore a spontaneous event for an unexpected free hour**
 1. On **Home**, the quick picks are ranked by the interests you chose, each with the reason ("Because you like Cafés"). Tap one, or tap **Explore Nearby**.
@@ -46,7 +46,7 @@ The bottom tab bar has **Home, Discover, Circles, Budget and Profile**. Everythi
    - pick one or more circles and tap **Find a match**;
    - if someone in that circle also wants to go, you see **It's a match!**; tap **Confirm meetup**;
    - if no one does (or the circle is empty), you see **No one's free for this one**, with **Go solo instead**, **Change selected circles**, or **Tell me if someone’s in**.
-   - To see each outcome: Mini Golf Tour with Close Friends matches with Jake; Bookstore with Close Friends finds no one; Bookstore with Friends matches with Tom.
+   - To see each outcome: Rodin Sculpture Garden with Close Friends matches with Jake. Stanford Bookstore with Close Friends finds no one, and with Friends it matches with Tom.
 5. Home shows the next confirmed outing in a banner above the scrollable content. Profile lists confirmed plans under Calendar.
 
 **Task 2 (Moderate): update your spending preferences**
@@ -58,13 +58,13 @@ The bottom tab bar has **Home, Discover, Circles, Budget and Profile**. Everythi
 1. Open the **Circles** tab (**My Circles**). You start with three circles: Close Friends, Friends and Acquaintances.
 2. Tap a circle (or its pencil icon) to edit it. Search your friends and check or uncheck people.
 3. Tap **Save circle** to see the circle summary. Before saving, review the resulting members in each affected circle. Only you can see your circles. A person can only be in one circle, so adding someone moves them out of their old one.
-4. **My Friends** lists everyone with their circle, **Add friends** adds suggested contacts and **Remove** optionally takes a friend out of your list and their circle.
+4. **My Friends** lists everyone with their circle, **Add friends** opens name entry, the phone contact picker on supported devices, and sample suggestions and **Remove** optionally takes a friend out of your list and their circle.
 5. Open an outing and choose **Plan a Visit → See who's interested**. Set your availability, choose **Close Friends**, and tap **Find a match**. Only friends in the selected circle are eligible to match.
 
 **Profile**
 - **Your map:** an interactive campus map with pins, visit counts, and a line connecting visits. Drag to pan, use the zoom controls, and tap a pin to see the place. Switch to **List** for a dated history. Tap any place to open it.
 - **Interests:** tap **Edit** to change them. Home and Discover reorder right away.
-- **Calendar:** set availability and review confirmed outings.
+- **Calendar:** set availability and review confirmed outings. Choose **Open in Google Calendar** to review and save an outing in your Google account, or **Export for phone calendar** to share or download an .ics file.
 - **Settings:** a free-time nudges switch, your budget, and **Log out**.
 
 ## Tools used to build the prototype
@@ -77,12 +77,11 @@ The bottom tab bar has **Home, Discover, Circles, Budget and Profile**. Everythi
 
 ## Limitations and why
 
-This is a medium-fidelity prototype, so there is no backend, no real accounts, and no connection to live users or calendar accounts. We wanted testers to experience the app as it would feel to use, rather than clicking only the hotspots we expected them to, so every control on screen does something. Where a real feature would need live data, other users or third-party services, we simulated it (Wizard of Oz) or used fixed data (hard-coded). This let us test the three task flows without building infrastructure that a medium-fidelity prototype doesn't call for.
+This is a medium-fidelity prototype, so there is no backend, no real Elsewhere accounts, live matching, or automatic calendar reads on the web. We wanted testers to experience the app as it would feel to use, rather than clicking only the hotspots we expected them to, so every control on screen does something. Where a real feature would need live data, other users or third-party services, we simulated it (Wizard of Oz) or used fixed data (hard-coded). This let us test the three task flows without building infrastructure that a medium-fidelity prototype doesn't call for.
 
 ### Wizard of Oz techniques
 
 - **Mutual matching:** there are no other users. After **Find a match**, a "Checking your circle…" screen shows briefly. Each fake friend has a fixed list of places they "want to try"; if someone in the circle you chose has this place on their list, it's a match, otherwise you get the no-match screen. No one is actually asked.
-- **Directions:** opens Google Maps with the example place as a search term.
 - **Forgot password:** confirms that the reset is simulated.
 - **Share:** opens the device’s share sheet when supported and otherwise copies the outing to the clipboard.
 - **Free-time nudges:** the switch changes its state, but no notifications are sent.
@@ -90,10 +89,10 @@ This is a medium-fidelity prototype, so there is no backend, no real accounts, a
 ### Hard-coded items
 
 - **Login:** any valid-looking email and any password are accepted. Nothing is checked against real accounts or stored.
-- **Places:** five fixed places (Matcha Café, Art Gallery, Bookstore, Mini Cat Town, Mini Golf Tour), with example walking times, estimated prices and photos. Matcha Café’s step-free entrance label is sample data. The other places show wheelchair access as unknown.
-- **Recommendations:** each place has two fixed interest tags (Matcha Café: Cafés, Food · Art Gallery: Art, Events · Bookstore: Cafés, Art · Mini Cat Town: Cafés, Wellness · Mini Golf Tour: Outdoors, Events). Home and Discover rank places by how many tags match your interests and try to cover each interest at least once; ties go to the closer place. "Surprise me" favors places you haven't been. Music has no matching place yet.
-- **Maps:** campus maps use OpenStreetMap tiles and fixed demo venue positions.
+- **Places:** CoHo Coffee House, Cantor Arts Center, Stanford Bookstore, Arizona Garden, and Rodin Sculpture Garden have real addresses, pins, photos with attribution, and Google Maps directions. Walking times and costs are estimates.
+- **Recommendations:** curated interest tags and estimated prices drive ranking and filtering. "Surprise me" favors places you haven't been.
+- **Maps:** campus maps use OpenStreetMap tiles and the five real venue locations.
 - **Visit history:** Profile starts with six example visits (Oct 3 to Oct 24) so the map isn't empty. Newly confirmed outings appear in the Calendar section.
-- **Friends and contacts:** four starting friends (Tom, Jake, Sarah, Lynn) and four suggested contacts (Maya, Jess, Alex, Sophie). The contact permission and results are simulated. Starting circles are Close Friends (Jake, Lynn), Friends (Tom, Sarah) and Acquaintances (empty).
+- **Friends and contacts:** four starting friends (Tom, Jake, Sarah, Lynn) and four suggested contacts (Maya, Jess, Alex, Sophie). Names you enter or choose are available in your local friends list and circles for this session. The demo matcher uses sample friends only. Starting circles are Close Friends (Jake, Lynn), Friends (Tom, Sarah) and Acquaintances (empty).
 - **Budget:** spending tiers are set by category. A confirmed visit uses your entered amount or the sample estimate ($8, $15, or $0).
 - **Session only:** nothing persists. Refreshing the page resets everything.
