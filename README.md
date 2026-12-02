@@ -4,7 +4,7 @@ Web prototype for **Elsewhere**, a CS 147 (Autumn 2026) project. Elsewhere helps
 
 **Live prototype:** https://romina-jately.github.io/elsewhere-prototype/
 
-The deployed web build reuses the React Native screens, styles, and state logic from `heuristic-fixes` at `f3cda67`. GitHub Pages serves the self-contained `index.html` build from the root of `main`, with its styles, scripts, fonts, and place photographs bundled in the page.
+The deployed web build reuses the React Native screens, styles, and state logic from the combined Elsewhere build at `9638866`, which includes the latest heuristic fixes and Calendar screens. GitHub Pages serves the self-contained `index.html` build from the root of `main`, with its styles, scripts, fonts, and place photographs bundled in the page.
 
 ---
 
@@ -17,7 +17,7 @@ Open the link above in any modern browser (Chrome, Safari, Firefox or Edge). The
 
 ## Device
 
-Use the bottom tabs to navigate. The layout fills a phone screen and is centered at phone width on larger displays.
+Use the bottom tabs to navigate. The app fills the viewport on narrow screens and runs inside an interactive iPhone frame on larger screens.
 
 ## Context
 
